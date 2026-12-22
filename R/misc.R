@@ -440,7 +440,7 @@ has.edges.network <- function(net, v=seq_len(network.size(net)), ...){
     return(logical(0))
   }
   if(any(v < 1) | any(v > network.size(net))){
-    stop("'v' argument must be a valid vertex id in is.isolate")
+    stop("'v' argument must be a valid vertex id in has.edges")
   }
   ins<-sapply(net$iel[v],length)
   outs<-sapply(net$oel[v],length)
