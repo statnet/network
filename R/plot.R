@@ -801,7 +801,7 @@ layout.par=NULL,
       cy<-jitter(cy)
    }
    #Which nodes should we use?
-   use<-displayisolates|(((sapply(x$iel,length)+sapply(x$oel,length))>0))   
+   use <- displayisolates | has.edges(x)
    #Deal with axis labels
    if(is.null(xlab))
      xlab=""
