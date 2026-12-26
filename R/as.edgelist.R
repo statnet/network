@@ -91,8 +91,8 @@ as.edgelist <- function(x, ...){
 as.edgelist.network <- function(x, attrname = NULL, as.sna.edgelist = FALSE, output=c("matrix","tibble"), ...){
   output <- match.arg(output)
   switch(output,
-         matrix = as.edgelist(as.matrix.network.edgelist(x, attrname=attrname,
-                                                         as.sna.edgelist=as.sna.edgelist,...),
+         matrix = as.edgelist(as.matrix(x, matrix.type = "edgelist", attrname=attrname,
+                                        as.sna.edgelist = as.sna.edgelist, ...),
                               n=network.size(x),
                               directed=is.directed(x),
                               bipartite=ifelse(is.bipartite(x),x%n%"bipartite",FALSE),
