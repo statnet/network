@@ -122,7 +122,7 @@ network.layout.circle<-function(nw,layout.par){
 network.layout.fruchtermanreingold<-function(nw,layout.par){
   #Provide default settings
   n<-network.size(nw)
-  d<-as.matrix.network(nw,matrix.type="edgelist")[,1:2,drop=FALSE]
+  d<-as.matrix(nw,matrix.type="edgelist")[,1:2,drop=FALSE]
   if(is.null(layout.par$niter))
     niter<-500
   else

@@ -85,7 +85,7 @@ as.edgelist <- function(x, ...){
 #'    as.edgelist(emon[[1]])
 #'    as.edgelist(emon[[1]],output="tibble")
 #'    # contrast with unsorted columns of
-#'    as.matrix.network.edgelist(emon[[1]])
+#'    as.matrix(emon[[1]], matrix.type = "edgelist")
 #'   
 #' @export
 as.edgelist.network <- function(x, attrname = NULL, as.sna.edgelist = FALSE, output=c("matrix","tibble"), ...){

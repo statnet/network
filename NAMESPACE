@@ -187,22 +187,32 @@ export(summary.network)
 export(valid.eids)
 export(which.matrix.type)
 import(utils)
-importFrom(grDevices,colors)
-importFrom(grDevices,gray)
-importFrom(graphics,locator)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,polygon)
-importFrom(graphics,rect)
-importFrom(graphics,strheight)
-importFrom(graphics,strwidth)
-importFrom(graphics,text)
-importFrom(statnet.common,NVL)
-importFrom(statnet.common,once)
-importFrom(statnet.common,statnetStartupMessage)
-importFrom(stats,na.omit)
-importFrom(stats,rnorm)
-importFrom(tibble,as.tibble)
-importFrom(tibble,as_tibble)
-importFrom(tibble,tibble)
+importFrom(grDevices,
+  colors,
+  gray
+)
+importFrom(graphics,
+  locator,
+  par,
+  plot,
+  polygon,
+  rect,
+  strheight,
+  strwidth,
+  text
+)
+importFrom(statnet.common,
+  NVL,
+  once,
+  statnetStartupMessage
+)
+importFrom(stats,
+  na.omit,
+  rnorm
+)
+importFrom(tibble,
+  as.tibble,
+  as_tibble,
+  tibble
+)
 useDynLib(network, .registration = TRUE)

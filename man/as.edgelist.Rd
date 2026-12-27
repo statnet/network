@@ -114,7 +114,7 @@ network version 1.13
    as.edgelist(emon[[1]])
    as.edgelist(emon[[1]],output="tibble")
    # contrast with unsorted columns of
-   as.matrix.network.edgelist(emon[[1]])
+   as.matrix(emon[[1]], matrix.type = "edgelist")
   
 }
 \seealso{

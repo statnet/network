@@ -35,8 +35,8 @@ user is not possible.
   #Try the same thing with a network
   g<-network(m)
   which.matrix.type(g)
-  which.matrix.type(as.matrix.network(g,matrix.type="incidence"))
-  which.matrix.type(as.matrix.network(g,matrix.type="edgelist"))
+  which.matrix.type(as.matrix(g,matrix.type="incidence"))
+  which.matrix.type(as.matrix(g,matrix.type="edgelist"))
 
 }
 \references{

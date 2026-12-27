@@ -69,7 +69,15 @@
 #' attributes get returned by the \code{as_tibble} method by default depends on
 #' \code{unit}: by default no edge attributes are returned but all vertex
 #' attributes are.
-#' 
+#'
+#' @note Calling `as.matrix.network.edgelist()`,
+#'   `as.matrix.network.adjacency()`, and
+#'   `as.matrix.network.incidence()` directly should be avoided:
+#'   unlike `as.matrix(x, matrix.type = ...)`, they will fail for
+#'   alternative implementations of the `network` API (such as
+#'   \CRANpkg{networkLite}), while providing only a negligible gain in
+#'   speed.
+#'
 #' @param x an object of class \code{network}
 #' @param matrix.type one of \code{"adjacency"}, \code{"incidence"},
 #' \code{"edgelist"}, or \code{NULL}

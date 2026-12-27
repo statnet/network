@@ -188,7 +188,7 @@ mixingmatrix.network <- function(object, attrname, useNA = "ifany", expand.bipar
   nodecov <- unlist(get.vertex.attribute(nw, attrname))
   u<-sort(unique(nodecov))
   # nodecovnum <- match(nodecov, u)
-  el <- as.matrix.network.edgelist(nw)
+  el <- as.matrix(nw, matrix.type = "edgelist")
   type <- "directed"
   if (is.bipartite(nw)) { # must have heads < tails now
     if (is.directed(nw)) 
@@ -542,8 +542,8 @@ is.discrete<-function(x){
 #'   #Try the same thing with a network
 #'   g<-network(m)
 #'   which.matrix.type(g)
-#'   which.matrix.type(as.matrix.network(g,matrix.type="incidence"))
-#'   which.matrix.type(as.matrix.network(g,matrix.type="edgelist"))
+#'   which.matrix.type(as.matrix(g,matrix.type="incidence"))
+#'   which.matrix.type(as.matrix(g,matrix.type="edgelist"))
 #' 
 #' @rdname which.matrix.type
 #' @export which.matrix.type

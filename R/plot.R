@@ -755,16 +755,16 @@ layout.par=NULL,
      xh%v%"vertex.names"<-c(x%v%"vertex.names",paste("e",1:cnt,sep=""))
      x<-xh
      n<-network.size(x)
-     d<-as.matrix.network(x,matrix.type="edgelist",attrname=attrname)
+     d<-as.matrix(x,matrix.type="edgelist",attrname=attrname)
      if(!is.directed(x))
        usearrows<-FALSE
    }else if(is.bipartite(x)){
      n<-network.size(x)
-     d<-as.matrix.network(x,matrix.type="edgelist",attrname=attrname)
+     d<-as.matrix(x,matrix.type="edgelist",attrname=attrname)
      usearrows<-FALSE
    }else{
      n<-network.size(x)
-     d<-as.matrix.network(x,matrix.type="edgelist",attrname=attrname)
+     d<-as.matrix(x,matrix.type="edgelist",attrname=attrname)
      if(!is.directed(x))
        usearrows<-FALSE
    }

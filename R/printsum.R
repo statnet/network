@@ -138,7 +138,7 @@ print.network<-function(x, matrix.type=which.matrix.type(x),
         matrix.type<-"incidence"
       cat("\n",matrix.type,"matrix:\n")    
       if(network.edgecount(x)>0){
-        mat<-as.matrix.network(x,matrix.type=matrix.type)
+        mat<-as.matrix(x,matrix.type=matrix.type)
         attr(mat,"n")<-NULL            #Get rid of any extra attributes
         attr(mat,"vnames")<-NULL
         attr(mat,"bipartite")<-NULL
@@ -312,7 +312,7 @@ print.summary.network<-function(x, ...){
         matrix.type<-"incidence"
       cat("\nNetwork ",matrix.type," matrix:\n",sep="")    
       if(network.edgecount(x)>0){
-        mat<-as.matrix.network(x,matrix.type=matrix.type)
+        mat<-as.matrix(x,matrix.type=matrix.type)
         attr(mat,"n")<-NULL            #Get rid of any extra attributes
         attr(mat,"vnames")<-NULL
         attr(mat,"bipartite")<-NULL
