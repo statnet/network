@@ -585,7 +585,7 @@ as.network.matrix<-function(x, matrix.type=NULL,
 #' @export as.sociomatrix
 as.sociomatrix<-function(x, attrname=NULL, simplify=TRUE, expand.bipartite=FALSE, ...){
   if(is.network(x)){ #If network, coerce to adjacency matrix
-    g<-as.matrix.network.adjacency(x,attrname=attrname, expand.bipartite=expand.bipartite,...)
+    g<-as.matrix(x, matrix.type = "adjacency", attrname=attrname, expand.bipartite=expand.bipartite,...)
   }else if(is.matrix(x)||is.array(x)){ #If an array/matrix, use as-is
     g<-x
   }else if(is.list(x)){  #If a list, recurse on list elements
