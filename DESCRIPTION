@@ -1,5 +1,5 @@
 Package: network
-Version: 1.20.0-797
+Version: 1.21.0-797
 Date: 2026-12-28
 Title: Classes for Relational Data
 Authors@R: c(
