@@ -43,40 +43,36 @@ as.tibble.network(
 \item{matrix.type}{one of \code{"adjacency"}, \code{"incidence"},
 \code{"edgelist"}, or \code{NULL}}
 
-\item{attrname}{optionally, the name of an edge attribute to use
-for edge values}
+\item{attrname}{optionally, the name of an edge attribute to use for edge
+values}
 
 \item{...}{additional arguments.}
 
-\item{expand.bipartite}{logical; if \code{x} is bipartite, should
-we return the full adjacency matrix (rather than the abbreviated,
-two-mode form)?}
+\item{expand.bipartite}{logical; if \code{x} is bipartite, should we return
+the full adjacency matrix (rather than the abbreviated, two-mode form)?}
 
-\item{as.sna.edgelist}{logical; should the edgelist be returned in
-sna edglist form?}
+\item{as.sna.edgelist}{logical; should the edgelist be returned in sna
+edglist form?}
 
-\item{na.rm}{logical; should missing edges/vertices be included in
-the edgelist formats? Ignored if \code{as.sna.edgelist=TRUE}.}
+\item{na.rm}{logical; should missing edges/vertices be included in the
+edgelist formats? Ignored if \code{as.sna.edgelist=TRUE}.}
 
-\item{attrnames}{optionally, either a character vector of the names
-of edge attributes to use for edge values, or a numerical or
-logical vector to use as indices for selecting them from
-\code{\link{list.edge.attributes}(x)} or
-\code{\link{list.vertex.attributes}(x)} (depending on
-\code{unit}); passing \code{TRUE} therefore returns all edge
-attributes as columns}
+\item{attrnames}{optionally, either a character vector of the names of edge
+attributes to use for edge values, or a numerical or logical vector to use
+as indices for selecting them from \code{\link{list.edge.attributes}(x)} or
+\code{\link{list.vertex.attributes}(x)} (depending on \code{unit}); passing
+\code{TRUE} therefore returns all edge attributes as columns}
 
-\item{unit}{whether a \code{\link[tibble]{tibble}} of edge or
-vertex attributes should be returned.}
+\item{unit}{whether a \code{\link[tibble]{tibble}} of edge or vertex attributes
+should be returned.}
 
 \item{store.eid}{whether the edge ID should be stored in the third column (\code{.eid}).}
 }
 \value{
-For \code{as.matrix} methods, an adjacency, incidence, or
-edgelist matrix. For the \code{as_tibble} method, a \code{tibble}
-whose first two columns are \code{.head} and \code{.tail}, whose
-third column \code{.eid} is the edge ID, and whose subsequent
-columns are the requested edge attributes.
+For \code{as.matrix} methods, an adjacency, incidence, or edgelist
+matrix. For the \code{as_tibble} method, a \code{tibble} whose first two
+columns are \code{.head} and \code{.tail}, whose third column \code{.eid} is
+the edge ID, and whose subsequent columns are the requested edge attributes.
 }
 \description{
 The \code{as.matrix} methods attempt to coerce their input to a matrix in
@@ -159,9 +155,9 @@ g[1:2,3:5]                      # Obtain a submatrix
 
 }
 \references{
-Butts, C. T.  (2008).  \dQuote{network: a Package for
-Managing Relational Data in R.} \emph{Journal of Statistical
-Software}, 24(2).  \doi{10.18637/jss.v024.i02}
+Butts, C. T.  (2008).  \dQuote{network: a Package for Managing
+Relational Data in R.} \emph{Journal of Statistical Software}, 24(2).
+\doi{10.18637/jss.v024.i02}
 }
 \seealso{
 \code{\link{which.matrix.type}}, \code{\link{network}},

@@ -1728,11 +1728,7 @@ network.naedgecount<-function(x, ...) UseMethod("network.naedgecount")
 
 #' @export
 network.naedgecount.network<-function(x, ...){
-  na<-get.edge.attribute(x$mel,"na")
-  if(is.null(na))
-    0
-  else
-    sum(na)
+  sum(get.edge.attribute(x, "na"))
 }
 
 
