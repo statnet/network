@@ -1,6 +1,6 @@
 Package: network
-Version: 1.21.0-800
-Date: 2027-01-01
+Version: 1.21.0-801
+Date: 2027-01-02
 Title: Classes for Relational Data
 Authors@R: c(
     person("Carter T.", "Butts", role=c("aut","cre"), email="buttsc@uci.edu"),

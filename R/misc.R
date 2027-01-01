@@ -573,7 +573,7 @@ which.matrix.type<-function(x)
     else {  # Very ad-hoc criteria for choosing; choice can be overridden.
 	if (is.hyper(x))
             out<-"incidence"
-        else if ((n<-x$gal$n)<14 || x$gal$mnext>n*n/2)
+        else if ((n<-network.size(x))<14 || network.edgecount(x, na.omit = FALSE)>n*n/2)
             out<-"adjacency"
         else
             out<-"edgelist"
