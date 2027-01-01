@@ -34,14 +34,14 @@ print.network<-function(x, matrix.type=which.matrix.type(x),
                       mixingmatrices=FALSE, na.omit=TRUE, print.adj=FALSE, ...)
 {
     cat(" Network attributes:\n")
-    for(i in 1:length(x$gal)){
-      if (names(x$gal)[i]=="n"){
+    gan <- list.network.attributes(x)
+    for(i in seq_along(gan)){
+      if (gan[i]=="n"){
           attributeName<-"vertices"
-          attributeValue<-x$gal[[i]]
       } else {
-          attributeName<-names(x$gal)[i]
-          attributeValue<-x$gal[[i]]
+          attributeName<-gan[i]
       }
+      attributeValue<-get.network.attribute(x, gan[i])
       if(is.network(attributeValue)){
         if(attributeName=="design"){
           cat(" ",attributeName,"=\n")
@@ -114,7 +114,7 @@ print.network<-function(x, matrix.type=which.matrix.type(x),
     }
     # Print list of edge attributes, but only if there are not very many edges
     # because list.edge.attributes is expensive on large nets
-    if(length(x$mel)<=1000){
+    if(network.edgecount(x, na.omit = FALSE)<=1000){
       ena<-list.edge.attributes(x)
       if(na.omit){
         ena<-ena[ena!='na']
@@ -176,16 +176,15 @@ print.summary.network<-function(x, ...){
     mixingmatrices<-x%n%"summary.mixingmatrices"
     print.adj<-x%n%"summary.print.adj"
     #Print the network-level attributes
-    class(x)<-"network"
     cat("Network attributes:\n")
-    for(i in 1:length(x$gal)){
-      if (names(x$gal)[i]=="n"){
-        attributeName<-"vertices"
-        attributeValue<-x$gal[[i]]
+    gan <- list.network.attributes(x)
+    for(i in seq_along(gan)){
+      if (gan[i]=="n"){
+          attributeName<-"vertices"
       } else {
-        attributeName<-names(x$gal)[i]
-        attributeValue<-x$gal[[i]]
+          attributeName<-gan[i]
       }
+      attributeValue<-get.network.attribute(x, gan[i])
       if(!(attributeName%in%c("mnext","summary.na.omit", "summary.mixingmatrices","summary.print.adj"))){
         if(is.network(attributeValue)){
           if(attributeName=="design"){
@@ -280,7 +279,7 @@ print.summary.network<-function(x, ...){
       cat("\nEdge attributes:\n")
       for (i in (1:length(ean))){ 
         cat("\n ",ean[i],":\n",sep="")
-        eaval<-get.edge.attribute(x$mel,ean[i],unlist=FALSE)
+        eaval<-get.edge.attribute(x,ean[i],unlist=FALSE)
         eaclass<-unique(sapply(eaval,class))
         eaclass<-eaclass[eaclass!="NULL"]
         if(length(eaclass)>1){
@@ -298,7 +297,7 @@ print.summary.network<-function(x, ...){
           }
         }else{
           cat("   ",eaclass," valued attribute\n",sep="")
-          cat("   ",length(eaval),"values\n",sep="")
+          cat("   ",length(eaval)," values\n",sep="")
         }
       }
     }
@@ -345,4 +344,3 @@ summary.network<-function(object, na.omit=TRUE, mixingmatrices=FALSE, print.adj=
   #Return the object
   object
 }
-
